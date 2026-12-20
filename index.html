@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Economy of Sports | NBA & WNBA Finance</title>
+<title>Economy of Sports | NBA & WNBA Finance & Matches</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600&family=DM+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
@@ -41,6 +41,27 @@ header{padding:16px 0;border-bottom:1px solid var(--border);position:sticky;top:
 .sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:10px}
 .sec-title i{color:var(--gold)}
 .sec-note{font-size:.75rem;color:var(--dim);font-family:'DM Mono',monospace}
+
+/* Today's Matches */
+.matches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:10px}
+.match-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
+.match-card:hover{border-color:var(--border-bright)}
+.match-status{padding:2px 8px;border-radius:4px;font-weight:700;font-size:.62rem;letter-spacing:.5px}
+.match-status.live{background:rgba(255,77,109,.18);color:var(--red);border:1px solid rgba(255,77,109,.45)}
+.match-status.final{background:rgba(122,147,175,.15);color:var(--muted);border:1px solid var(--border-bright)}
+.match-status.sched{background:rgba(0,229,160,.14);color:var(--green);border:1px solid rgba(0,229,160,.35)}
+.match-team{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.match-team:last-of-type{border-bottom:none}
+.match-team-left{display:flex;align-items:center;gap:10px}
+.match-logo{width:26px;height:26px;object-fit:contain}
+.match-name{font-weight:600;font-size:.9rem}
+.match-abbr{color:var(--dim);font-size:.7rem;font-family:'DM Mono',monospace;margin-left:4px}
+.match-score{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.25rem;color:#fff}
+.match-score.loser{color:var(--muted)}
+.match-time{font-size:.75rem;color:var(--muted);margin-top:8px}
+.match-league-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.matches-empty{color:var(--muted);font-size:.86rem;padding:16px;border:1px dashed var(--border);border-radius:12px;margin-bottom:10px}
+
 .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .news-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
 .news-card:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -72,7 +93,7 @@ footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-si
   <div class="container header-inner">
     <div>
       <div class="brand">ECONOMY <em>of</em> SPORTS</div>
-      <div class="brand-sub">NBA · WNBA Finance Intelligence</div>
+      <div class="brand-sub">NBA · WNBA Finance & Matches</div>
     </div>
     <div class="nav" id="nav">
       <button class="active" data-league="all"><i class="fa-solid fa-globe"></i> All</button>
@@ -84,17 +105,23 @@ footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-si
 
 <div class="status-bar">
   <div class="container status-inner">
-    <div><span class="dot" id="liveDot"></span><span id="statusText">Loading live wire…</span></div>
+    <div><span class="dot" id="liveDot"></span><span id="statusText">Loading live data…</span></div>
     <div id="updatedText"></div>
   </div>
 </div>
 
 <main class="container">
   <section class="hero">
-    <h1 id="heroTitle">NBA & WNBA Finance</h1>
-    <p id="heroDesc">Latest verified valuations, media rights, salary caps, sponsorships, and player earnings across all 30 NBA and 13 WNBA franchises.</p>
+    <h1 id="heroTitle">NBA & WNBA Finance & Matches</h1>
+    <p id="heroDesc">Latest verified valuations, media rights, salary caps, sponsorships, player earnings, and recent games across all 30 NBA and 13 WNBA franchises.</p>
     <div class="kpis" id="kpis"></div>
   </section>
+
+  <div class="sec-head">
+    <div class="sec-title"><i class="fa-solid fa-calendar-day"></i> Today’s Matches</div>
+    <div class="sec-note" id="matchCount"></div>
+  </div>
+  <div class="matches-grid" id="matchesGrid"></div>
 
   <div class="sec-head">
     <div class="sec-title"><i class="fa-solid fa-satellite-dish"></i> Live Deal News</div>
@@ -134,21 +161,12 @@ footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-si
   </div>
 </main>
 
-<footer>Economy of Sports · NBA & WNBA Finance · Latest verified 2026 figures · Live wire refreshes automatically</footer>
+<footer>Economy of Sports · NBA & WNBA Finance & Matches · Live matches refresh every 2 minutes</footer>
 
 <script>
-/* ============================================================
-   1. MANUAL NEWS — https://x.com/ABC/status/2134438646631809275?a=Q-NAZ602ob_HeZyUFMU&s=19.
-   ============================================================ */
-const MANUAL_NEWS = [
-  // {title:'Headline', link:'https://x.com/...', pubDate:new Date().toISOString(), source:'X / Twitter', description:'...', league:'nba'}
-];
+const MANUAL_NEWS = [];
 
-/* ============================================================
-   2. FRANCHISE VALUATIONS — 2026 Forbes/Sportico figures
-   ============================================================ */
 const VALUATIONS = [
-  // NBA (30)
   {rank:1,team:'Golden State Warriors',abbr:'GSW',league:'nba',valueM:13500,yoy:8.0,revenueM:840,owner:'Joe Lacob'},
   {rank:2,team:'New York Knicks',abbr:'NYK',league:'nba',valueM:12600,yoy:7.5,revenueM:710,owner:'MSG Sports'},
   {rank:3,team:'Los Angeles Lakers',abbr:'LAL',league:'nba',valueM:12500,yoy:7.0,revenueM:680,owner:'Buss Family / AEG'},
@@ -179,8 +197,6 @@ const VALUATIONS = [
   {rank:28,team:'Oklahoma City Thunder',abbr:'OKC',league:'nba',valueM:3300,yoy:5.6,revenueM:210,owner:'Clay Bennett'},
   {rank:29,team:'New Orleans Pelicans',abbr:'NOP',league:'nba',valueM:3200,yoy:4.0,revenueM:200,owner:'Gayle Benson'},
   {rank:30,team:'Memphis Grizzlies',abbr:'MEM',league:'nba',valueM:3980,yoy:4.5,revenueM:195,owner:'Robert Pera'},
-
-  // WNBA (13)
   {rank:31,team:'Golden State Valkyries',abbr:'GSV',league:'wnba',valueM:780,yoy:40.0,revenueM:65,owner:'Joe Lacob'},
   {rank:32,team:'New York Liberty',abbr:'NYL',league:'wnba',valueM:600,yoy:30.0,revenueM:62,owner:'Joe Tsai / Clara Wu'},
   {rank:33,team:'Indiana Fever',abbr:'IND',league:'wnba',valueM:580,yoy:45.0,revenueM:60,owner:'Herb Simon'},
@@ -196,9 +212,6 @@ const VALUATIONS = [
   {rank:43,team:'Connecticut Sun',abbr:'CON',league:'wnba',valueM:185,yoy:11.0,revenueM:22,owner:'Mohegan Tribe'}
 ];
 
-/* ============================================================
-   3. SPONSORSHIPS — Verified league-wide + reported deals
-   ============================================================ */
 const SPONSORSHIPS = [
   {brand:'Nike',partner:'NBA (league-wide)',league:'nba',type:'Apparel',annualM:1000,term:'2017–2037'},
   {brand:'Google',partner:'NBA (league-wide)',league:'nba',type:'Jersey patch',annualM:180,term:'2023–2027'},
@@ -209,9 +222,6 @@ const SPONSORSHIPS = [
   {brand:'Ally Financial',partner:'WNBA (league-wide)',league:'wnba',type:'Banking',annualM:3.5,term:'2022–2027'}
 ];
 
-/* ============================================================
-   4. TOP PLAYER EARNINGS — Corrected Forbes 2026 order & figures
-   ============================================================ */
 const SALARIES = [
   {rank:1,player:'Stephen Curry',team:'Golden State Warriors',league:'nba',salaryM:62.6,endorsementsM:141.0,totalM:203.6},
   {rank:2,player:'Kevin Durant',team:'Phoenix Suns',league:'nba',salaryM:51.2,endorsementsM:53.7,totalM:104.9},
@@ -240,6 +250,7 @@ const FALLBACK_NEWS = [
 
 let currentLeague = 'all';
 let liveArticles = FALLBACK_NEWS.slice();
+let todaysMatches = [];
 
 const $ = id => document.getElementById(id);
 const fmtM = v => v >= 1000 ? '$' + (v/1000).toFixed(2) + 'B' : '$' + v.toFixed(0) + 'M';
@@ -267,6 +278,113 @@ function detectLeague(text){
   return 'both';
 }
 
+/* ============================================================
+   TODAY'S MATCHES — ESPN API with today → yesterday → tomorrow
+   ============================================================ */
+async function fetchMatches(){
+  var endpoints = [
+    {league:'nba',  url:'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard'},
+    {league:'wnba', url:'https://site.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard'}
+  ];
+
+  function ymd(offsetDays){
+    var d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    return d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+  }
+
+  async function fetchForDate(dateStr){
+    var all = [];
+    for(var u=0; u<endpoints.length; u++){
+      try{
+        var url = endpoints[u].url + (dateStr ? ('?dates=' + dateStr) : '');
+        var res = await fetch(url);
+        if(!res.ok) continue;
+        var data = await res.json();
+        var events = data.events || [];
+        events.forEach(function(ev){
+          var comp = (ev.competitions && ev.competitions[0]) || {};
+          var competitors = comp.competitors || [];
+          var teams = competitors.map(function(c){
+            return {
+              name: (c.team && (c.team.displayName || c.team.name)) || 'TBD',
+              abbr: (c.team && c.team.abbreviation) || '',
+              logo: (c.team && c.team.logo) || '',
+              score: (c.score !== undefined) ? String(c.score) : '',
+              winner: !!c.winner
+            };
+          });
+          var statusObj = (comp.status || ev.status || {});
+          var typeObj = statusObj.type || {};
+          all.push({
+            league: endpoints[u].league,
+            id: ev.id,
+            date: ev.date,
+            state: typeObj.state || 'pre',
+            statusDetail: typeObj.detail || typeObj.shortDetail || '',
+            teams: teams
+          });
+        });
+      }catch(e){}
+    }
+    return all;
+  }
+
+  var dayLabel = 'today';
+  var games = await fetchForDate(ymd(0));
+  if(!games.length){ games = await fetchForDate(ymd(-1)); dayLabel = 'yesterday'; }
+  if(!games.length){ games = await fetchForDate(ymd(1));  dayLabel = 'tomorrow'; }
+
+  todaysMatches = games;
+  todaysMatches.dayLabel = dayLabel;
+  renderMatches();
+}
+
+function renderMatches(){
+  var list = todaysMatches.filter(function(m){ return match(m.league); });
+  var label = todaysMatches.dayLabel || 'today';
+  $('matchCount').textContent = list.length + ' game' + (list.length === 1 ? '' : 's') + ' (' + label + ')';
+
+  if(!list.length){
+    $('matchesGrid').innerHTML = '<div class="matches-empty">No NBA or WNBA games scheduled near today (or feed unavailable).</div>';
+    return;
+  }
+
+  $('matchesGrid').innerHTML = list.map(function(m){
+    var statusClass = m.state === 'in' ? 'live' : m.state === 'post' ? 'final' : 'sched';
+    var statusLabel = m.state === 'in' ? 'LIVE' : m.state === 'post' ? 'FINAL' : 'SCHEDULED';
+    var timeStr = '';
+    if(m.state === 'pre' && m.date){
+      var d = new Date(m.date);
+      if(!isNaN(d.getTime())){
+        timeStr = d.toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+      }
+    }
+    var teamRows = m.teams.map(function(t){
+      var scoreCls = (m.state === 'post' && !t.winner) ? 'match-score loser' : 'match-score';
+      return '<div class="match-team">' +
+        '<div class="match-team-left">' +
+          (t.logo ? '<img class="match-logo" src="' + esc(t.logo) + '" alt="">' : '') +
+          '<span class="match-name">' + esc(t.name) + '</span>' +
+          '<span class="match-abbr">' + esc(t.abbr) + '</span>' +
+        '</div>' +
+        '<div class="' + scoreCls + '">' + (t.score !== '' ? esc(t.score) : '—') + '</div>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="match-card">' +
+      '<div>' +
+        '<div class="match-league-row">' + badge(m.league) + '<span class="match-status ' + statusClass + '">' + statusLabel + '</span></div>' +
+        teamRows +
+      '</div>' +
+      '<div class="match-time">' + (m.state === 'pre' ? ('Tip-off ' + timeStr) : esc(m.statusDetail || (statusLabel === 'LIVE' ? 'In progress' : 'Final'))) + '</div>' +
+    '</div>';
+  }).join('');
+}
+
+/* ============================================================
+   LIVE NEWS
+   ============================================================ */
 async function fetchLiveWire(){
   var rss = 'https://news.google.com/rss/search?q=' +
     encodeURIComponent('NBA OR WNBA (deal OR contract OR sponsorship OR valuation OR "media rights")') +
@@ -337,8 +455,8 @@ async function fetchLiveWire(){
   var connected = liveArticles.length > FALLBACK_NEWS.length;
   $('liveDot').className = connected ? 'dot' : 'dot off';
   $('statusText').textContent = connected
-    ? 'Live wire connected · auto-syncs every 5 min'
-    : 'Fallback wire active · retrying in 5 min';
+    ? 'Live feed connected · matches auto-sync every 2 min'
+    : 'Fallback data active · retrying automatically';
   $('updatedText').textContent = 'Updated ' + new Date().toLocaleTimeString();
   render();
 }
@@ -408,6 +526,8 @@ function render(){
       '<td><span class="val">' + fmtP(r.totalM) + '</span></td>' +
     '</tr>';
   }).join('');
+
+  renderMatches();
 }
 
 document.querySelectorAll('#nav button').forEach(function(btn){
@@ -420,7 +540,9 @@ document.querySelectorAll('#nav button').forEach(function(btn){
 });
 
 render();
+fetchMatches();
 fetchLiveWire();
+setInterval(fetchMatches, 2 * 60 * 1000);
 setInterval(fetchLiveWire, 5 * 60 * 1000);
 </script>
 </body>
