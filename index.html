@@ -30,6 +30,88 @@ header{padding:16px 0;border-bottom:1px solid var(--border);position:sticky;top:
 .status-inner{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);margin-right:6px;box-shadow:0 0 8px var(--green)}
 .dot.off{background:var(--red);box-shadow:none}
+
+/* Floating Left-to-Right Match Ticker (smaller fonts) */
+.match-ticker-wrap{
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  padding:8px 0;
+  overflow:hidden;
+  white-space:nowrap;
+  position:relative;
+}
+.match-ticker-wrap::before,
+.match-ticker-wrap::after{
+  content:'';
+  position:absolute;
+  top:0; bottom:0;
+  width:28px;
+  pointer-events:none;
+  z-index:2;
+}
+.match-ticker-wrap::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+.match-ticker-wrap::after{right:0;background:linear-gradient(270deg,var(--surface),transparent)}
+.match-ticker{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:0 18px;
+  animation:matchScroll 38s linear infinite;
+  font-size:.72rem;
+  font-family:'DM Mono',monospace;
+}
+.match-ticker:hover{animation-play-state:paused}
+@keyframes matchScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.mt-pill{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:999px;
+  padding:5px 11px;
+  color:var(--text);
+  font-size:.7rem;
+  line-height:1.1;
+  flex-shrink:0;
+}
+.mt-league{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:800;
+  font-size:.64rem;
+  letter-spacing:.5px;
+  padding:1px 5px;
+  border-radius:3px;
+}
+.mt-league.nba{background:rgba(26,126,200,.2);color:#5db8ff;border:1px solid rgba(26,126,200,.4)}
+.mt-league.wnba{background:rgba(255,138,61,.2);color:#ff9d5c;border:1px solid rgba(255,138,61,.4)}
+.mt-team{display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:.71rem}
+.mt-logo{width:14px;height:14px;object-fit:contain}
+.mt-score{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:.82rem;color:#fff}
+.mt-vs{color:var(--dim);font-size:.66rem}
+.mt-status{
+  font-size:.58rem;
+  font-weight:700;
+  letter-spacing:.5px;
+  padding:1px 6px;
+  border-radius:3px;
+  text-transform:uppercase;
+}
+.mt-status.live{background:rgba(255,77,109,.18);color:var(--red);border:1px solid rgba(255,77,109,.45)}
+.mt-status.final{background:rgba(122,147,175,.15);color:var(--muted);border:1px solid var(--border-bright)}
+.mt-status.sched{background:rgba(0,229,160,.14);color:var(--green);border:1px solid rgba(0,229,160,.35)}
+.mt-time{color:var(--muted);font-size:.64rem}
+.mt-empty{
+  color:var(--muted);
+  font-size:.7rem;
+  padding:0 18px;
+  font-family:'DM Mono',monospace;
+  display:inline-block;
+}
+
 .hero{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 22px;margin:20px 0}
 .hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:2.2rem;line-height:1.1;margin-bottom:8px}
 .hero p{color:var(--muted);max-width:600px;margin-bottom:20px}
@@ -41,27 +123,6 @@ header{padding:16px 0;border-bottom:1px solid var(--border);position:sticky;top:
 .sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.4rem;display:flex;align-items:center;gap:10px}
 .sec-title i{color:var(--gold)}
 .sec-note{font-size:.75rem;color:var(--dim);font-family:'DM Mono',monospace}
-
-/* Today's Matches */
-.matches-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin-bottom:10px}
-.match-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
-.match-card:hover{border-color:var(--border-bright)}
-.match-status{padding:2px 8px;border-radius:4px;font-weight:700;font-size:.62rem;letter-spacing:.5px}
-.match-status.live{background:rgba(255,77,109,.18);color:var(--red);border:1px solid rgba(255,77,109,.45)}
-.match-status.final{background:rgba(122,147,175,.15);color:var(--muted);border:1px solid var(--border-bright)}
-.match-status.sched{background:rgba(0,229,160,.14);color:var(--green);border:1px solid rgba(0,229,160,.35)}
-.match-team{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04)}
-.match-team:last-of-type{border-bottom:none}
-.match-team-left{display:flex;align-items:center;gap:10px}
-.match-logo{width:26px;height:26px;object-fit:contain}
-.match-name{font-weight:600;font-size:.9rem}
-.match-abbr{color:var(--dim);font-size:.7rem;font-family:'DM Mono',monospace;margin-left:4px}
-.match-score{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.25rem;color:#fff}
-.match-score.loser{color:var(--muted)}
-.match-time{font-size:.75rem;color:var(--muted);margin-top:8px}
-.match-league-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.matches-empty{color:var(--muted);font-size:.86rem;padding:16px;border:1px dashed var(--border);border-radius:12px;margin-bottom:10px}
-
 .news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
 .news-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
 .news-card:hover{border-color:var(--gold);transform:translateY(-2px)}
@@ -110,18 +171,17 @@ footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-si
   </div>
 </div>
 
+<!-- FLOATING LEFT-TO-RIGHT MATCH TICKER -->
+<div class="match-ticker-wrap" id="matchTickerWrap">
+  <div class="match-ticker" id="matchTicker"></div>
+</div>
+
 <main class="container">
   <section class="hero">
     <h1 id="heroTitle">NBA & WNBA Finance & Matches</h1>
-    <p id="heroDesc">Latest verified valuations, media rights, salary caps, sponsorships, player earnings, and recent games across all 30 NBA and 13 WNBA franchises.</p>
+    <p id="heroDesc">Latest verified valuations, media rights, salary caps, sponsorships, player earnings, and today's games across all 30 NBA and 13 WNBA franchises.</p>
     <div class="kpis" id="kpis"></div>
   </section>
-
-  <div class="sec-head">
-    <div class="sec-title"><i class="fa-solid fa-calendar-day"></i> Today’s Matches</div>
-    <div class="sec-note" id="matchCount"></div>
-  </div>
-  <div class="matches-grid" id="matchesGrid"></div>
 
   <div class="sec-head">
     <div class="sec-title"><i class="fa-solid fa-satellite-dish"></i> Live Deal News</div>
@@ -156,6 +216,107 @@ footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-si
   <div class="table-wrap">
     <table>
       <thead><tr><th>#</th><th>Player</th><th>Team</th><th>League</th><th>Salary</th><th>Endorsements</th><th>Total</th></tr></thead>
+      <tbody id="salBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>Economy of Sports · NBA & WNBA Finance & Matches · Live matches refresh every 2 minutes</footer>
+
+<script>
+const MANUAL_NEWS = [];
+
+const VALUATIONS = [
+  {rank:1,team:'Golden State Warriors',abbr:'GSW',league:'nba',valueM:13500,yoy:8.0,revenueM:840,owner:'Joe Lacob'},
+  {rank:2,team:'New York Knicks',abbr:'NYK',league:'nba',valueM:12600,yoy:7.5,revenueM:710,owner:'MSG Sports'},
+  {rank:3,team:'Los Angeles Lakers',abbr:'LAL',league:'nba',valueM:12500,yoy:7.0,revenueM:680,owner:'Buss Family / AEG'},
+  {rank:4,team:'Chicago Bulls',abbr:'CHI',league:'nba',valueM:7200,yoy:6.0,revenueM:480,owner:'Jerry Reinsdorf'},
+  {rank:5,team:'Boston Celtics',abbr:'BOS',league:'nba',valueM:7100,yoy:8.0,revenueM:510,owner:'Bill Chisholm'},
+  {rank:6,team:'Los Angeles Clippers',abbr:'LAC',league:'nba',valueM:6800,yoy:9.0,revenueM:470,owner:'Steve Ballmer'},
+  {rank:7,team:'Miami Heat',abbr:'MIA',league:'nba',valueM:6200,yoy:6.5,revenueM:440,owner:'Micky Arison'},
+  {rank:8,team:'Brooklyn Nets',abbr:'BKN',league:'nba',valueM:5800,yoy:5.5,revenueM:410,owner:'Joe Tsai'},
+  {rank:9,team:'Dallas Mavericks',abbr:'DAL',league:'nba',valueM:5600,yoy:6.8,revenueM:400,owner:'Miriam Adelson'},
+  {rank:10,team:'Houston Rockets',abbr:'HOU',league:'nba',valueM:5400,yoy:6.0,revenueM:385,owner:'Tilman Fertitta'},
+  {rank:11,team:'Toronto Raptors',abbr:'TOR',league:'nba',valueM:5100,yoy:5.2,revenueM:360,owner:'Maple Leaf Sports'},
+  {rank:12,team:'Philadelphia 76ers',abbr:'PHI',league:'nba',valueM:5000,yoy:5.8,revenueM:355,owner:'Harris Blitzer Sports'},
+  {rank:13,team:'Phoenix Suns',abbr:'PHX',league:'nba',valueM:4900,yoy:6.2,revenueM:350,owner:'Mat Ishbia'},
+  {rank:14,team:'Denver Nuggets',abbr:'DEN',league:'nba',valueM:4750,yoy:6.5,revenueM:335,owner:'Kroenke Sports'},
+  {rank:15,team:'Sacramento Kings',abbr:'SAC',league:'nba',valueM:4600,yoy:5.5,revenueM:325,owner:'Vivek Ranadivé'},
+  {rank:16,team:'Washington Wizards',abbr:'WAS',league:'nba',valueM:4500,yoy:4.8,revenueM:315,owner:'Monumental Sports'},
+  {rank:17,team:'San Antonio Spurs',abbr:'SAS',league:'nba',valueM:4450,yoy:6.0,revenueM:305,owner:'Spurs Sports & Ent.'},
+  {rank:18,team:'Milwaukee Bucks',abbr:'MIL',league:'nba',valueM:4400,yoy:5.2,revenueM:300,owner:'Wes Edens / Haslam'},
+  {rank:19,team:'Cleveland Cavaliers',abbr:'CLE',league:'nba',valueM:4300,yoy:5.8,revenueM:295,owner:'Dan Gilbert'},
+  {rank:20,team:'Portland Trail Blazers',abbr:'POR',league:'nba',valueM:4200,yoy:4.9,revenueM:285,owner:'Paul Allen Trust'},
+  {rank:21,team:'Utah Jazz',abbr:'UTA',league:'nba',valueM:4100,yoy:5.4,revenueM:275,owner:'Ryan Smith'},
+  {rank:22,team:'Atlanta Hawks',abbr:'ATL',league:'nba',valueM:4000,yoy:5.0,revenueM:265,owner:'Tony Ressler'},
+  {rank:23,team:'Indiana Pacers',abbr:'IND',league:'nba',valueM:3900,yoy:4.6,revenueM:255,owner:'Herb Simon'},
+  {rank:24,team:'Orlando Magic',abbr:'ORL',league:'nba',valueM:3800,yoy:4.9,revenueM:245,owner:'DeVos Family'},
+  {rank:25,team:'Detroit Pistons',abbr:'DET',league:'nba',valueM:3700,yoy:4.3,revenueM:235,owner:'Tom Gores'},
+  {rank:26,team:'Charlotte Hornets',abbr:'CHA',league:'nba',valueM:3500,yoy:4.0,revenueM:220,owner:'Gabe Plotkin / Rick Schnall'},
+  {rank:27,team:'Minnesota Timberwolves',abbr:'MIN',league:'nba',valueM:3400,yoy:5.0,revenueM:215,owner:'Glen Taylor / Lore-Rodriguez'},
+  {rank:28,team:'Oklahoma City Thunder',abbr:'OKC',league:'nba',valueM:3300,yoy:5.6,revenueM:210,owner:'Clay Bennett'},
+  {rank:29,team:'New Orleans Pelicans',abbr:'NOP',league:'nba',valueM:3200,yoy:4.0,revenueM:200,owner:'Gayle Benson'},
+  {rank:30,team:'Memphis Grizzlies',abbr:'MEM',league:'nba',valueM:3980,yoy:4.5,revenueM:195,owner:'Robert Pera'},
+  {rank:31,team:'Golden State Valkyries',abbr:'GSV',league:'wnba',valueM:780,yoy:40.0,revenueM:65,owner:'Joe Lacob'},
+  {rank:32,team:'New York Liberty',abbr:'NYL',league:'wnba',valueM:600,yoy:30.0,revenueM:62,owner:'Joe Tsai / Clara Wu'},
+  {rank:33,team:'Indiana Fever',abbr:'IND',league:'wnba',valueM:580,yoy:45.0,revenueM:60,owner:'Herb Simon'},
+  {rank:34,team:'Seattle Storm',abbr:'SEA',league:'wnba',valueM:430,yoy:22.0,revenueM:45,owner:'Storm Ownership'},
+  {rank:35,team:'Phoenix Mercury',abbr:'PHX',league:'wnba',valueM:425,yoy:20.0,revenueM:44,owner:'Mat Ishbia'},
+  {rank:36,team:'Las Vegas Aces',abbr:'LVA',league:'wnba',valueM:420,yoy:18.0,revenueM:43,owner:'Mark Davis'},
+  {rank:37,team:'Los Angeles Sparks',abbr:'LAS',league:'wnba',valueM:350,yoy:18.0,revenueM:38,owner:'Eric Holoman'},
+  {rank:38,team:'Dallas Wings',abbr:'DAL',league:'wnba',valueM:340,yoy:16.0,revenueM:36,owner:'Bill Cameron'},
+  {rank:39,team:'Minnesota Lynx',abbr:'MIN',league:'wnba',valueM:300,yoy:15.0,revenueM:33,owner:'Glen Taylor'},
+  {rank:40,team:'Chicago Sky',abbr:'CHI',league:'wnba',valueM:240,yoy:14.0,revenueM:29,owner:'Sky Ownership'},
+  {rank:41,team:'Atlanta Dream',abbr:'ATL',league:'wnba',valueM:220,yoy:13.0,revenueM:26,owner:'Dream Ownership'},
+  {rank:42,team:'Washington Mystics',abbr:'WAS',league:'wnba',valueM:210,yoy:12.0,revenueM:25,owner:'Monumental Sports'},
+  {rank:43,team:'Connecticut Sun',abbr:'CON',league:'wnba',valueM:185,yoy:11.0,revenueM:22,owner:'Mohegan Tribe'}
+];
+
+const SPONSORSHIPS = [
+  {brand:'Nike',partner:'NBA (league-wide)',league:'nba',type:'Apparel',annualM:1000,term:'2017–2037'},
+  {brand:'Google',partner:'NBA (league-wide)',league:'nba',type:'Jersey patch',annualM:180,term:'2023–2027'},
+  {brand:'DraftKings',partner:'NBA (league-wide)',league:'nba',type:'Sportsbook',annualM:15,term:'2021–2027'},
+  {brand:'Tissot',partner:'NBA (league-wide)',league:'nba',type:'Timepiece',annualM:12,term:'2011–2026'},
+  {brand:'Nike',partner:'WNBA (league-wide)',league:'wnba',type:'Apparel',annualM:30,term:'2020–2030'},
+  {brand:'Google',partner:'WNBA (league-wide)',league:'wnba',type:'Jersey patch',annualM:7,term:'2023–2027'},
+  {brand:'Ally Financial',partner:'WNBA (league-wide)',league:'wnba',type:'Banking',annualM:3.5,term:'2022–2027'}
+];
+
+const SALARIES = [
+  {rank:1,player:'Stephen Curry',team:'Golden State Warriors',league:'nba',salaryM:62.6,endorsementsM:141.0,totalM:203.6},
+  {rank:2,player:'Kevin Durant',team:'Phoenix Suns',league:'nba',salaryM:51.2,endorsementsM:53.7,totalM:104.9},
+  {rank:3,player:'Giannis Antetokounmpo',team:'Milwaukee Bucks',league:'nba',salaryM:57.6,endorsementsM:45.9,totalM:103.5},
+  {rank:4,player:'LeBron James',team:'Los Angeles Lakers',league:'nba',salaryM:52.6,endorsementsM:41.3,totalM:93.9},
+  {rank:5,player:'Joel Embiid',team:'Philadelphia 76ers',league:'nba',salaryM:55.2,endorsementsM:25.0,totalM:80.2},
+  {rank:6,player:'Nikola Jokić',team:'Denver Nuggets',league:'nba',salaryM:55.2,endorsementsM:20.0,totalM:75.2},
+  {rank:7,player:'Damian Lillard',team:'Milwaukee Bucks',league:'nba',salaryM:49.0,endorsementsM:20.0,totalM:69.0},
+  {rank:8,player:'Jayson Tatum',team:'Boston Celtics',league:'nba',salaryM:36.8,endorsementsM:32.0,totalM:68.8},
+  {rank:9,player:'Luka Dončić',team:'Dallas Mavericks',league:'nba',salaryM:46.0,endorsementsM:18.0,totalM:64.0},
+  {rank:10,player:'Anthony Edwards',team:'Minnesota Timberwolves',league:'nba',salaryM:45.0,endorsementsM:15.0,totalM:60.0},
+  {rank:11,player:'Caitlin Clark',team:'Indiana Fever',league:'wnba',salaryM:0.78,endorsementsM:11.3,totalM:12.1},
+  {rank:12,player:'Sabrina Ionescu',team:'New York Liberty',league:'wnba',salaryM:0.32,endorsementsM:10.2,totalM:10.5},
+  {rank:13,player:'Angel Reese',team:'Chicago Sky',league:'wnba',salaryM:0.26,endorsementsM:9.1,totalM:9.4},
+  {rank:14,player:'Paige Bueckers',team:'Dallas Wings',league:'wnba',salaryM:0.24,endorsementsM:8.9,totalM:9.1},
+  {rank:15,player:"A'ja Wilson",team:'Las Vegas Aces',league:'wnba',salaryM:1.4,endorsementsM:4.5,totalM:5.9},
+  {rank:16,player:'Breanna Stewart',team:'New York Liberty',league:'wnba',salaryM:1.2,endorsementsM:3.0,totalM:4.2}
+];
+
+const FALLBACK_NEWS = [
+  {title:'NBA finalizes 11-year, $76B media rights package',link:'https://www.espn.com/nba/',pubDate:new Date().toISOString(),source:'ESPN',description:'ESPN, NBC, and Amazon split national broadcast and streaming rights.',league:'nba'},
+  {title:'WNBA signs $2.2B media rights deal across four partners',link:'https://www.espn.com/wnba/',pubDate:new Date().toISOString(),source:'ESPN',description:'Landmark 11-year agreement expands WNBA national coverage.',league:'wnba'},
+  {title:'Warriors sign record jersey patch partnership',link:'https://www.espn.com/nba/',pubDate:new Date().toISOString(),source:'Sports Business',description:'Golden State adds major technology patch partner.',league:'nba'},
+  {title:'Golden State Valkyries valued at $780M — top WNBA franchise',link:'https://www.forbes.com/',pubDate:new Date().toISOString(),source:'Forbes',description:'Expansion franchise leads 2026 WNBA valuations.',league:'wnba'}
+];
+
+let currentLeague = 'all';
+let liveArticles = FALLBACK_NEWS.slice();
+let todaysMatches = [];
+
+const $ = id => document.getElementById(id);
+const fmtM = v => v >= 1000 ? '$' + (v/1000).toFixed(2) + 'B' : '$' + v.toFixed(0) + 'M';
+const fmtP = v => '$' + v.toFixed(2) + 'M';
+const badge = l => '<span class="badge ' + l + '">' + (l === 'both' ? 'NBA/WNBA' : l.toUpperCase()) + '</span>';
+const match = lments</th><th>Total</th></tr></thead>
       <tbody id="salBody"></tbody>
     </table>
   </div>
