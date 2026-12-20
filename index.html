@@ -8,11 +8,11 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root{
-  --bg:#04080f; --surface:#080e17; --card:#0c1520; --raised:#111e2c;
-  --border:#1a2d42; --border-bright:#2a4560;
-  --gold:#f5b800; --gold-dim:#f5b80025;
-  --green:#00e5a0; --red:#ff4d6d;
-  --text:#e8edf5; --muted:#7a93af; --dim:#4a6178;
+  --bg:#04080f;--surface:#080e17;--card:#0c1520;--raised:#111e2c;
+  --border:#1a2d42;--border-bright:#2a4560;
+  --gold:#f5b800;--gold-dim:#f5b80025;
+  --green:#00e5a0;--red:#ff4d6d;
+  --text:#e8edf5;--muted:#7a93af;--dim:#4a6178;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;line-height:1.55}
@@ -52,6 +52,7 @@ header{padding:16px 0;border-bottom:1px solid var(--border);position:sticky;top:
 .news-card h3{font-size:.95rem;line-height:1.35;margin-bottom:8px;color:#fff}
 .news-card p{font-size:.8rem;color:var(--muted);line-height:1.4}
 .news-source{margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:.74rem;color:var(--gold);font-weight:600}
+.manual-badge{background:rgba(245,184,0,.18);color:var(--gold);border:1px solid var(--gold);padding:1px 6px;border-radius:4px;font-size:.62rem;font-weight:700;margin-left:5px}
 .table-wrap{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow-x:auto;margin-bottom:26px}
 table{width:100%;border-collapse:collapse;min-width:600px}
 th{text-align:left;padding:11px 14px;font-family:'DM Mono',monospace;font-size:.68rem;text-transform:uppercase;color:var(--dim);background:var(--surface);border-bottom:1px solid var(--border)}
@@ -61,7 +62,6 @@ tr:hover{background:rgba(255,255,255,.025)}
 .crest{display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:var(--raised);border:1px solid var(--border-bright);border-radius:5px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:.65rem;color:var(--gold);margin-right:8px}
 .val{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.02rem;color:#fff}
 .up{color:var(--green);font-weight:600}
-.manual-badge{background:rgba(245,184,0,.18);color:var(--gold);border:1px solid var(--gold);padding:1px 6px;border-radius:4px;font-size:.62rem;font-weight:700;margin-left:5px}
 footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-size:.75rem;color:var(--dim);text-align:center}
 @media(max-width:600px){.hero h1{font-size:1.75rem}.brand{font-size:1.6rem}}
 </style>
@@ -84,7 +84,7 @@ footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-si
 
 <div class="status-bar">
   <div class="container status-inner">
-    <div><span class="dot" id="liveDot"></span><span id="statusText">Connecting to live wire…</span></div>
+    <div><span class="dot" id="liveDot"></span><span id="statusText">Loading live wire…</span></div>
     <div id="updatedText"></div>
   </div>
 </div>
@@ -137,12 +137,18 @@ footer{border-top:1px solid var(--border);padding:20px 0;margin-top:20px;font-si
 <footer>Economy of Sports · NBA & WNBA Finance · Live wire refreshes automatically</footer>
 
 <script>
-/* Add breaking stories here anytime */
+/* ============================================================
+   1. MANUAL NEWS — Add breaking stories here anytime.
+   Copy a line inside the array and edit the fields.
+   league: 'nba' | 'wnba' | 'both'
+   ============================================================ */
 const MANUAL_NEWS = [
-  // {title:'Headline', link:'https://...', pubDate:new Date().toISOString(), source:'ESPN', description:'Summary...', league:'nba'}
+  // {title:'Example headline', link:'https://espn.com', pubDate:new Date().toISOString(), source:'ESPN', description:'Short summary...', league:'nba'}
 ];
 
-/* All 30 NBA + 13 WNBA valuations */
+/* ============================================================
+   2. FRANCHISE VALUATIONS — All 30 NBA + 13 WNBA
+   ============================================================ */
 const VALUATIONS = [
   {rank:1,team:'Golden State Warriors',abbr:'GSW',league:'nba',valueM:8800,yoy:9.0,revenueM:780,owner:'Joe Lacob'},
   {rank:2,team:'New York Knicks',abbr:'NYK',league:'nba',valueM:7500,yoy:8.5,revenueM:620,owner:'MSG Sports'},
@@ -189,6 +195,9 @@ const VALUATIONS = [
   {rank:43,team:'Dallas Wings',abbr:'DAL',league:'wnba',valueM:155,yoy:11.5,revenueM:20,owner:'Bill Cameron'}
 ];
 
+/* ============================================================
+   3. SPONSORSHIPS
+   ============================================================ */
 const SPONSORSHIPS = [
   {brand:'Nike',partner:'NBA (league-wide)',league:'nba',type:'Apparel',annualM:1000,term:'2017–2037'},
   {brand:'Google',partner:'NBA (league-wide)',league:'nba',type:'Jersey patch',annualM:180,term:'2023–2027'},
@@ -205,6 +214,9 @@ const SPONSORSHIPS = [
   {brand:'CarMax',partner:'New York Liberty',league:'wnba',type:'Jersey patch',annualM:2.5,term:'2024–2027'}
 ];
 
+/* ============================================================
+   4. TOP PLAYER EARNINGS — 20 NBA + 13 WNBA
+   ============================================================ */
 const SALARIES = [
   {rank:1,player:'Stephen Curry',team:'Golden State Warriors',league:'nba',salaryM:55.8,endorsementsM:100.0,totalM:155.8},
   {rank:2,player:'LeBron James',team:'Los Angeles Lakers',league:'nba',salaryM:48.7,endorsementsM:70.0,totalM:118.7},
@@ -248,8 +260,202 @@ const FALLBACK_NEWS = [
   {title:'Boston Celtics ownership sale sets $6.1B record',link:'https://www.espn.com/nba/',pubDate:new Date().toISOString(),source:'ESPN',description:'Largest franchise valuation sale in North American sports history.',league:'nba'}
 ];
 
+/* ============================================================
+   STATE + HELPERS
+   ============================================================ */
 let currentLeague = 'all';
-let liveArticles = [...FALLBACK_NEWS];
+let liveArticles = FALLBACK_NEWS.slice();
 
 const $ = id => document.getElementById(id);
-const fmtM = v => v >= 1000 ? `$${(v/1000
+const fmtM = v => v >= 1000 ? '$' + (v/1000).toFixed(2) + 'B' : '$' + v.toFixed(0) + 'M';
+const fmtP = v => '$' + v.toFixed(2) + 'M';
+const badge = l => '<span class="badge ' + l + '">' + (l === 'both' ? 'NBA/WNBA' : l.toUpperCase()) + '</span>';
+const match = l => currentLeague === 'all' || l === currentLeague || l === 'both';
+const esc = s => String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+function timeAgo(dateStr){
+  if(!dateStr) return 'Today';
+  var d = new Date(dateStr);
+  if(isNaN(d.getTime())) return 'Today';
+  var s = Math.floor((Date.now() - d.getTime())/1000);
+  if(s < 3600) return Math.max(1, Math.floor(s/60)) + 'm ago';
+  if(s < 86400) return Math.floor(s/3600) + 'h ago';
+  return Math.floor(s/86400) + 'd ago';
+}
+
+function detectLeague(text){
+  var t = (text || '').toLowerCase();
+  var wnba = t.indexOf('wnba') !== -1;
+  var nba = /\bnba\b/.test(t);
+  if(wnba && !nba) return 'wnba';
+  if(nba && !wnba) return 'nba';
+  return 'both';
+}
+
+/* ============================================================
+   LIVE WIRE FETCH (Google News RSS via CORS proxies)
+   ============================================================ */
+async function fetchLiveWire(){
+  var rss = 'https://news.google.com/rss/search?q=' +
+    encodeURIComponent('NBA OR WNBA (deal OR contract OR sponsorship OR valuation OR "media rights")') +
+    '&hl=en-US&gl=US&ceid=US:en';
+
+  var proxies = [
+    'https://api.allorigins.win/raw?url=' + encodeURIComponent(rss),
+    'https://corsproxy.io/?' + encodeURIComponent(rss),
+    'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(rss)
+  ];
+
+  for(var i = 0; i < proxies.length; i++){
+    try{
+      var ctrl = new AbortController();
+      var timer = setTimeout(function(){ ctrl.abort(); }, 6000);
+      var res = await fetch(proxies[i], { signal: ctrl.signal });
+      clearTimeout(timer);
+      if(!res.ok) continue;
+      var text = await res.text();
+
+      if(proxies[i].indexOf('rss2json') !== -1){
+        var data = JSON.parse(text);
+        if(data.items && data.items.length){
+          liveArticles = data.items.slice(0, 20).map(function(item){
+            var desc = (item.description || '').replace(/<[^>]+>/g,'');
+            return {
+              title: item.title,
+              link: item.link,
+              pubDate: item.pubDate,
+              source: item.author || 'Google News',
+              description: desc.slice(0,180),
+              league: detectLeague(item.title + ' ' + desc)
+            };
+          });
+          break;
+        }
+        continue;
+      }
+
+      var xml = new DOMParser().parseFromString(text, 'text/xml');
+      var items = Array.prototype.slice.call(xml.querySelectorAll('item'), 0, 20);
+      if(items.length){
+        liveArticles = items.map(function(item){
+          var titleEl = item.querySelector('title');
+          var linkEl = item.querySelector('link');
+          var dateEl = item.querySelector('pubDate');
+          var srcEl = item.querySelector('source');
+          var descEl = item.querySelector('description');
+          var title = titleEl ? titleEl.textContent : '';
+          var link = linkEl ? linkEl.textContent : '#';
+          var pubDate = dateEl ? dateEl.textContent : '';
+          var source = srcEl ? srcEl.textContent : 'Google News';
+          var desc = descEl ? descEl.textContent.replace(/<[^>]+>/g,'') : '';
+          return {
+            title: title,
+            link: link,
+            pubDate: pubDate,
+            source: source,
+            description: desc.slice(0,180),
+            league: detectLeague(title + ' ' + desc)
+          };
+        });
+        break;
+      }
+    }catch(e){}
+  }
+
+  var connected = liveArticles.length > FALLBACK_NEWS.length;
+  $('liveDot').className = connected ? 'dot' : 'dot off';
+  $('statusText').textContent = connected
+    ? 'Live wire connected · auto-syncs every 5 min'
+    : 'Fallback wire active · retrying in 5 min';
+  $('updatedText').textContent = 'Updated ' + new Date().toLocaleTimeString();
+  render();
+}
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render(){
+  var kpis = currentLeague === 'all'
+    ? [['$4.2B','Avg NBA Value','+8.5%'],['$210M','Avg WNBA Value','+24%'],['$77B','NBA Media Rights','new']]
+    : currentLeague === 'nba'
+      ? [['$4.2B','Avg NBA Value','+8.5%'],['$140.6M','Salary Cap','+10%'],['$77B','Media Rights','new']]
+      : [['$210M','Avg WNBA Value','+24%'],['$2.2B','Media Rights','new'],['+35%','Fever YoY','top']];
+
+  $('kpis').innerHTML = kpis.map(function(k){
+    return '<div><div class="kpi-val">' + k[0] + '<span>' + k[2] + '</span></div><div class="kpi-label">' + k[1] + '</div></div>';
+  }).join('');
+
+  var manualFiltered = MANUAL_NEWS.filter(function(a){ return match(a.league); }).map(function(a){
+    return Object.assign({}, a, {manual: true});
+  });
+  var autoFiltered = liveArticles.filter(function(a){ return match(a.league); });
+  var combined = manualFiltered.concat(autoFiltered);
+
+  $('wireCount').textContent = combined.length + ' stories';
+  $('newsGrid').innerHTML = combined.map(function(a){
+    return '<a class="news-card" href="' + esc(a.link) + '" target="_blank" rel="noopener">' +
+      '<div>' +
+        '<div class="news-meta"><span>' + badge(a.league) + (a.manual ? '<span class="manual-badge">PINNED</span>' : '') + '</span><span>' + timeAgo(a.pubDate) + '</span></div>' +
+        '<h3>' + esc(a.title) + '</h3>' +
+        '<p>' + esc(a.description) + '</p>' +
+      '</div>' +
+      '<div class="news-source">' + esc(a.source) + ' →</div>' +
+    '</a>';
+  }).join('');
+
+  var vals = VALUATIONS.filter(function(r){ return match(r.league); });
+  $('valCount').textContent = vals.length + ' franchises';
+  $('valBody').innerHTML = vals.map(function(r, i){
+    return '<tr>' +
+      '<td>' + (i+1) + '</td>' +
+      '<td><span class="crest">' + esc(r.abbr) + '</span><strong>' + esc(r.team) + '</strong></td>' +
+      '<td>' + badge(r.league) + '</td>' +
+      '<td><span class="val">' + fmtM(r.valueM) + '</span></td>' +
+      '<td class="up">+' + r.yoy.toFixed(1) + '%</td>' +
+      '<td>' + fmtM(r.revenueM) + '</td>' +
+      '<td style="color:var(--muted)">' + esc(r.owner) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  $('sponBody').innerHTML = SPONSORSHIPS.filter(function(r){ return match(r.league); }).map(function(r){
+    return '<tr>' +
+      '<td><strong>' + esc(r.brand) + '</strong></td>' +
+      '<td>' + esc(r.partner) + '</td>' +
+      '<td>' + badge(r.league) + '</td>' +
+      '<td style="color:var(--gold)">' + esc(r.type) + '</td>' +
+      '<td><span class="val">$' + r.annualM + 'M</span></td>' +
+      '<td style="color:var(--muted)">' + esc(r.term) + '</td>' +
+    '</tr>';
+  }).join('');
+
+  $('salBody').innerHTML = SALARIES.filter(function(r){ return match(r.league); }).map(function(r, i){
+    return '<tr>' +
+      '<td>' + (i+1) + '</td>' +
+      '<td><strong>' + esc(r.player) + '</strong></td>' +
+      '<td style="color:var(--muted)">' + esc(r.team) + '</td>' +
+      '<td>' + badge(r.league) + '</td>' +
+      '<td>' + fmtP(r.salaryM) + '</td>' +
+      '<td class="up">' + fmtP(r.endorsementsM) + '</td>' +
+      '<td><span class="val">' + fmtP(r.totalM) + '</span></td>' +
+    '</tr>';
+  }).join('');
+}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+document.querySelectorAll('#nav button').forEach(function(btn){
+  btn.onclick = function(){
+    document.querySelectorAll('#nav button').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    currentLeague = btn.dataset.league;
+    render();
+  };
+});
+
+render();          // draw tables & fallback news IMMEDIATELY
+fetchLiveWire();   // update in background
+setInterval(fetchLiveWire, 5 * 60 * 1000);
+</script>
+</body>
+</html>
